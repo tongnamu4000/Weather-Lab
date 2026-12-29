@@ -1,0 +1,12 @@
+.env
+node_modules/
+out/
+.env.*
+*.zip
+
+# 공개 저장소에서 제외: 인물 사진, VWorld 지도 데이터
+/public/karina.png
+/public/news.png
+/public/brighten_person*.png
+/public/*모델 PNG.png
+/public/city3d/
