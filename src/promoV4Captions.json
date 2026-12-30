@@ -1,0 +1,82 @@
+[
+  {
+    "text": "매일 드는 작은 포인트",
+    "startMs": 0,
+    "endMs": 2467,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "손으로 완성한 파우치",
+    "startMs": 2467,
+    "endMs": 4200,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "스타일을 더하는 스크런치",
+    "startMs": 4200,
+    "endMs": 5933,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "튼튼하게, 끝까지 꼼꼼하게",
+    "startMs": 5933,
+    "endMs": 8533,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "지금 30% 할인, 20,300원",
+    "startMs": 8533,
+    "endMs": 10867,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "마음에 들면 좋아요",
+    "startMs": 10867,
+    "endMs": 12467,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "어떤 룩에도 자연스럽게",
+    "startMs": 12467,
+    "endMs": 14067,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "영상으로 먼저 보기",
+    "startMs": 14067,
+    "endMs": 15933,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "공식 사이트에서 만나요",
+    "startMs": 15933,
+    "endMs": 17533,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "지금 주문하세요",
+    "startMs": 17533,
+    "endMs": 20000,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

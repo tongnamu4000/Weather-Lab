@@ -1,12 +1,15 @@
 // French Ade 미니파우치 & 스크런치 20초 광고 (에디토리얼)
+import {BasicCaptions} from './basic-captions.element';
+import type {Caption} from '@remotion/captions';
 import {Audio} from '@remotion/media';
 import {loadFont as loadSans} from '@remotion/google-fonts/GothicA1';
 import {loadFont as loadBrand} from '@remotion/google-fonts/InstrumentSerif';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {wipe} from '@remotion/transitions/wipe';
 import React, {useEffect} from 'react';
-import {AbsoluteFill, Easing, Freeze, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Freeze, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {LikesCounter} from './likes-counter.element';
+import promoCaptions from './promoV4Captions.json';
 import {OrbitLock} from './orbit-lock.element';
 import {ProductDiscountCallout} from './product-discount-callout.element';
 import {REEL, ReelsFeed} from './reels-feed.element';
@@ -279,8 +282,21 @@ const CtaPage: React.FC<Pick<ProductPromoV4Props, 'brand' | 'salePrice' | 'cta' 
       <Img src={file('cut-pouch1.png')} style={{position: 'absolute', left: 1130, top: 60, width: 640, height: 620, objectFit: 'contain', translate: `${interpolate(f, [0, 32], [860, 0], slow)}px 0`}} />
       <Img src={file('cut-pskrunb.png')} style={{position: 'absolute', left: 1050, top: 660, width: 400, height: 400, objectFit: 'contain', translate: `0 ${interpolate(f, [4, 36], [480, 0], slow)}px`, rotate: `${interpolate(f, [4, 36], [-90, 0], slow)}deg`}} />
       <Img src={file('cut-skrun1.png')} style={{position: 'absolute', left: 1470, top: 640, width: 400, height: 400, objectFit: 'contain', translate: `0 ${interpolate(f, [8, 40], [480, 0], slow)}px`, rotate: `${interpolate(f, [8, 40], [90, 0], slow)}deg`}} />
-      <Sequence from={14} name="안내 음성"><Audio src={file('order-now.wav')} /></Sequence>
     </AbsoluteFill>
+  );
+};
+
+// 하단 자막: 문구와 시간은 promoV4Captions.json에서 수정
+const CAPTIONS: Caption[] = promoCaptions;
+const CAPTION_X: Record<number, number> = {5: 1392, 6: 456, 9: 557}; // 좋아요·셀럽·주문 장면은 화면 글자와 제품을 피해 배치
+
+const Captions: React.FC = () => {
+  const {fps} = useVideoConfig();
+  const ms = (useCurrentFrame() / fps) * 1000 + 1; // 1ms: 프레임 시간 반올림 보정
+  const i = CAPTIONS.findIndex((c) => ms >= c.startMs && ms < c.endMs);
+  if (i < 0) return null;
+  return (
+    <div style={{position: 'absolute', left: CAPTION_X[i] ?? 960, bottom: 40, translate: '-50% 0', padding: '17px 34px 18px', borderRadius: 999, backgroundColor: INK, color: '#fff', fontSize: 50, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, whiteSpace: 'nowrap'}}>{CAPTIONS[i].text}</div>
   );
 };
 
@@ -309,6 +325,97 @@ export const ProductPromoV4: React.FC<ProductPromoV4Props> = (p) => {
           <TransitionSeries.Sequence key={name} name={name} durationInFrames={length}>{node}</TransitionSeries.Sequence>,
         ])}
       </TransitionSeries>
+      <Audio name="내 목소리 내레이션" src={file('my-voice-summary.mp3')} />
+      <BasicCaptions
+        captions={[
+          {
+            text: '28',
+            startMs: 600,
+            endMs: 1040,
+            timestampMs: 820,
+            confidence: null,
+          },
+          {
+            text: ' Rels',
+            startMs: 1040,
+            endMs: 1300,
+            timestampMs: 1170,
+            confidence: null,
+          },
+          {
+            text: ' of',
+            startMs: 1300,
+            endMs: 1460,
+            timestampMs: 1380,
+            confidence: null,
+          },
+          {
+            text: ' Yamita.',
+            startMs: 1460,
+            endMs: 2000,
+            timestampMs: 1730,
+            confidence: null,
+          },
+          {
+            text: ' Suje',
+            startMs: 2680,
+            endMs: 3080,
+            timestampMs: 2880,
+            confidence: null,
+          },
+          {
+            text: ' Bini',
+            startMs: 3080,
+            endMs: 3420,
+            timestampMs: 3250,
+            confidence: null,
+          },
+          {
+            text: ' Pao',
+            startMs: 3420,
+            endMs: 3680,
+            timestampMs: 3550,
+            confidence: null,
+          },
+          {
+            text: ' Chua,',
+            startMs: 3680,
+            endMs: 4160,
+            timestampMs: 3920,
+            confidence: null,
+          },
+          {
+            text: ' Celion',
+            startMs: 4460,
+            endMs: 4820,
+            timestampMs: 4640,
+            confidence: null,
+          },
+          {
+            text: ' Dense',
+            startMs: 4820,
+            endMs: 5240,
+            timestampMs: 5030,
+            confidence: null,
+          },
+          {
+            text: ' Crunch.',
+            startMs: 5240,
+            endMs: 5680,
+            timestampMs: 5460,
+            confidence: null,
+          },
+          {
+            text: ' The',
+            startMs: 6140,
+            endMs: 6900,
+            timestampMs: 6520,
+            confidence: null,
+          },
+        ]}
+        durationInFrames={600}
+      />
+      <Captions />
       {p.showAdBadge ? <div style={{position: 'absolute', right: 36, top: 32, padding: '9px 15px 8px', backgroundColor: '#fff', color: INK, fontSize: 26, fontWeight: 800, lineHeight: 1}}>광고</div> : null}
     </AbsoluteFill>
   );

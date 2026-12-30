@@ -10,3 +10,5 @@ out/
 /public/brighten_person*.png
 /public/*모델 PNG.png
 /public/city3d/
+/public/*.mp3
+/public/*.wav
