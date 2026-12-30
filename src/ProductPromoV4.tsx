@@ -1,5 +1,4 @@
 // French Ade 미니파우치 & 스크런치 20초 광고 (에디토리얼)
-import {BasicCaptions} from './basic-captions.element';
 import type {Caption} from '@remotion/captions';
 import {Audio} from '@remotion/media';
 import {loadFont as loadSans} from '@remotion/google-fonts/GothicA1';
@@ -326,95 +325,6 @@ export const ProductPromoV4: React.FC<ProductPromoV4Props> = (p) => {
         ])}
       </TransitionSeries>
       <Audio name="내 목소리 내레이션" src={file('my-voice-summary.mp3')} />
-      <BasicCaptions
-        captions={[
-          {
-            text: '28',
-            startMs: 600,
-            endMs: 1040,
-            timestampMs: 820,
-            confidence: null,
-          },
-          {
-            text: ' Rels',
-            startMs: 1040,
-            endMs: 1300,
-            timestampMs: 1170,
-            confidence: null,
-          },
-          {
-            text: ' of',
-            startMs: 1300,
-            endMs: 1460,
-            timestampMs: 1380,
-            confidence: null,
-          },
-          {
-            text: ' Yamita.',
-            startMs: 1460,
-            endMs: 2000,
-            timestampMs: 1730,
-            confidence: null,
-          },
-          {
-            text: ' Suje',
-            startMs: 2680,
-            endMs: 3080,
-            timestampMs: 2880,
-            confidence: null,
-          },
-          {
-            text: ' Bini',
-            startMs: 3080,
-            endMs: 3420,
-            timestampMs: 3250,
-            confidence: null,
-          },
-          {
-            text: ' Pao',
-            startMs: 3420,
-            endMs: 3680,
-            timestampMs: 3550,
-            confidence: null,
-          },
-          {
-            text: ' Chua,',
-            startMs: 3680,
-            endMs: 4160,
-            timestampMs: 3920,
-            confidence: null,
-          },
-          {
-            text: ' Celion',
-            startMs: 4460,
-            endMs: 4820,
-            timestampMs: 4640,
-            confidence: null,
-          },
-          {
-            text: ' Dense',
-            startMs: 4820,
-            endMs: 5240,
-            timestampMs: 5030,
-            confidence: null,
-          },
-          {
-            text: ' Crunch.',
-            startMs: 5240,
-            endMs: 5680,
-            timestampMs: 5460,
-            confidence: null,
-          },
-          {
-            text: ' The',
-            startMs: 6140,
-            endMs: 6900,
-            timestampMs: 6520,
-            confidence: null,
-          },
-        ]}
-        durationInFrames={600}
-      />
       <Captions />
       {p.showAdBadge ? <div style={{position: 'absolute', right: 36, top: 32, padding: '9px 15px 8px', backgroundColor: '#fff', color: INK, fontSize: 26, fontWeight: 800, lineHeight: 1}}>광고</div> : null}
     </AbsoluteFill>
